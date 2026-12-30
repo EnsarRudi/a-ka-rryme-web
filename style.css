@@ -1,0 +1,347 @@
+:root {
+  --bg: #15171c;
+  --card: #20242c;
+  --text: #f3f1ea;
+  --muted: #a3a7b0;
+  --yellow: #ffd23f;
+  --green: #4fc77a;
+  --red: #ff6b5e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* E njejta gjeresi per header, kartela dhe footer */
+.brenda, main {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  background: #22325a;
+  border-bottom: 4px solid var(--yellow);
+}
+
+header .brenda {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.titulli p {
+  margin-top: 6px;
+  color: #c6cfe3;
+  font-size: 15px;
+}
+
+.gjendja {
+  color: var(--yellow);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Flexbox: kartelat rreshtohen dhe kalojne ne rreshtin tjeter kur s'ka vend */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+
+.lagjja {
+  flex: 0 0 calc((100% - 60px) / 4);
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+}
+
+/* Kur s'ka rryme, edhe fotoja e vertete erresohet */
+form.ska img.foto { filter: grayscale(1) brightness(0.35); }
+
+/* Krejt kartela eshte link per faqen e lagjes, vec butoni rri mbi te */
+.lagjja { position: relative; }
+.lagjja h2 a { color: inherit; text-decoration: none; }
+.lagjja h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.lagjja button { position: relative; z-index: 1; }
+.lagjja:hover, .lagjja:focus-within { outline: 2px solid var(--yellow); }
+
+.permbajtja { padding: 16px 18px 18px; }
+
+.lagjja h2 { font-size: 20px; }
+
+.lagjja p {
+  font-weight: 600;
+  margin: 2px 0 14px;
+}
+
+.ka p { color: var(--green); }
+.ska p { color: var(--red); }
+
+/* Lagjja pa rryme bie me shume ne sy */
+.lagjja.ska { background: #3a2224; }
+
+@media (max-width: 1000px) {
+  .lagjja { flex-basis: calc((100% - 40px) / 3); }
+}
+
+@media (max-width: 760px) {
+  .lagjja { flex-basis: calc((100% - 20px) / 2); }
+}
+
+@media (max-width: 520px) {
+  .lagjja { flex-basis: 100%; }
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ska button {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #15171c;
+}
+
+button:hover { opacity: 0.85; }
+
+/* Kartela e qytetit eshte krejt link */
+.qyteti { color: inherit; text-decoration: none; }
+.qyteti .permbajtja { padding: 12px 18px 14px; }
+.qyteti p { margin: 0; }
+
+/* Pjesa e siperme e faqes se qytetit */
+.koka {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 28px;
+}
+
+/* Faqja e nje lagjeje */
+.faqja {
+  flex-direction: column;
+  max-width: 820px;
+}
+
+.kthehu {
+  align-self: flex-start;
+  color: var(--yellow);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kthehu:hover { text-decoration: underline; }
+
+.kryesorja {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+}
+
+.kryesorja .foto {
+  flex: 0 0 190px;
+  width: 190px;
+  height: 125px;
+  border-radius: 12px;
+}
+
+.kryesorja .permbajtja {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  padding: 0;
+}
+
+.kryesorja h1 { flex: 1 0 100%; }
+
+.kryesorja p {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.kryesorja button {
+  width: auto;
+  padding: 10px 22px;
+}
+
+.numrat {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  padding: 18px 0;
+  border: 1px solid #2d323c;
+  border-width: 1px 0;
+}
+
+.numrat p { color: var(--muted); font-size: 14px; }
+
+.numrat strong {
+  display: block;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.faqja h2 { font-size: 20px; }
+
+.java, .historiku { margin-top: 12px; }
+
+/* Secila dite eshte nje shirit prej 24 oreve */
+.dita, .oret { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+.dita { padding: 6px 0; font-size: 15px; }
+.dita .emri { flex: 0 0 84px; }
+.dita .koha { flex: 0 0 120px; color: var(--muted); text-align: right; }
+
+.oret {
+  justify-content: space-between;
+  margin: 12px 136px 2px 100px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.shiriti {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  background: #1b1e25;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.kaluar { height: 100%; background: #34456f; }
+
+.shiriti i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 3px;
+  background: var(--red);
+}
+
+.shpjegimi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.shpjegimi i {
+  width: 12px;
+  height: 12px;
+  background: var(--red);
+  border-radius: 3px;
+}
+
+.historiku ul { margin-top: 8px; list-style: none; }
+
+.historiku li {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  padding: 10px 0;
+  border-bottom: 1px solid #2d323c;
+  font-size: 15px;
+}
+
+.historiku li strong { margin-left: auto; }
+
+/* Faqja me emrat e fotografeve */
+.autoret a { color: var(--text); }
+.autoret li > a:first-child { flex: 0 0 120px; }
+.autoret .licenca { margin-left: auto; color: var(--muted); }
+
+/* Footer */
+footer {
+  background: #0e1014;
+  color: var(--muted);
+  padding: 20px 0;
+  font-size: 14px;
+}
+
+footer .brenda {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+footer a { color: var(--text); }
+footer a:hover { color: var(--yellow); }
+footer .fotot { margin-left: 16px; color: var(--muted); }
+
+/* Ne telefon s'ka vend per krah, prandaj njera poshte tjetres */
+@media (max-width: 640px) {
+  header .brenda, footer .brenda {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  footer .brenda { gap: 8px; }
+  h1 { font-size: 34px; }
+
+  .kryesorja { gap: 16px; }
+  .kryesorja .foto { flex-basis: 110px; width: 110px; height: 110px; }
+  .kryesorja h1 { font-size: 26px; }
+  .kryesorja p { flex: 1 0 100%; font-size: 16px; }
+  .kryesorja button { margin-top: 6px; }
+
+  .numrat { justify-content: space-between; gap: 14px; }
+  .numrat strong { font-size: 17px; }
+
+  .dita { gap: 10px; font-size: 13px; }
+  .dita .emri { flex-basis: 66px; white-space: nowrap; }
+  .dita .koha { flex-basis: 88px; white-space: nowrap; }
+  .oret { margin: 12px 98px 2px 76px; }
+  .historiku li { gap: 14px; }
+}
